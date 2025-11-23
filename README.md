@@ -60,8 +60,12 @@ pipenv shell
 aws configure
 
 
-#Finally 
-mlflow server -h 0.0.0.0 --default-artifact-root s3://mlflow-test-23
+#Finally
+## Variables needed to avoid "Invalid Host header - possible DNS rebinding attack detected" error
+MLFLOW_EC2_INSTANCE_PUBLIC_URL=YOUR_EC2_INSTANCE_PUBLIC_IP_OR_PUBLIC_DNS_HERE
+MLFLOW_PORT=5000
+
+mlflow server -h 0.0.0.0 --default-artifact-root s3://mlflow-test-23 --allowed-hosts "{MLFLOW_EC2_INSTANCE_PUBLIC_URL}:${MLFLOW_PORT}"
 
 #open Public IPv4 DNS to the port 5000
 
